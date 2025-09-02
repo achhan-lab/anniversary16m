@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Anniversary</title>
+    
+    <!-- Tailwind CSS for styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Gochi+Hand&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+
+    <!-- Tone.js for sound effects -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.7.77/Tone.js"></script>
+
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #FFF9E8; /* Soft cream background */
+        }
+        .font-handwriting {
+            font-family: 'Gochi Hand', cursive;
+        }
+        
+        /* --- Decorative Doodle Styles --- */
+        .doodle {
+            position: absolute;
+            opacity: 0.8;
+            animation: float 6s ease-in-out infinite;
+        }
+        .star1 { top: 10%; left: 10%; width: 60px; animation-delay: 0s; }
+        .heart1 { bottom: 10%; right: 12%; width: 50px; animation-delay: -2s; }
+        .swirl1 { top: 25%; left: 15%; width: 40px; animation-delay: -4s; }
+        .flower1 { top: 15%; right: 10%; width: 40px; animation-delay: -1s; }
+        .sparkle1 { bottom: 15%; left: 10%; width: 50px; animation-delay: -3s; }
+
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+            100% { transform: translateY(0px); }
+        }
+
+        /* --- Notebook Styles & Animation --- */
+        .notebook-container {
+            perspective: 1500px;
+            filter: drop-shadow(0 10px 15px rgba(0,0,0,0.2));
+        }
+        .page {
+            width: 100%;
+            height: 100%;
+            position: absolute;
+            top: 0;
+            left: 0;
+            backface-visibility: hidden;
+            transform-origin: left center;
+            transition: transform 1.2s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+            background-image: 
+                repeating-linear-gradient(to bottom, 
+                #ffffff, #ffffff 29px, 
+                #eef2f7 29px, #eef2f7 30px), /* Lined paper effect */
+                linear-gradient(to right, #fdfdfd, #f7f7f7); /* Subtle paper texture */
+            box-shadow: inset 3px 0 7px rgba(0,0,0,0.08), 1px 1px 5px rgba(0,0,0,0.1);
+        }
+        .page.flipped {
+            transform: rotateY(-180deg);
+        }
+        .cover-texture {
+             background-image: url('data:image/svg+xml,%3Csvg width="6" height="6" viewBox="0 0 6 6" xmlns="http://www.w3.org/2000/svg"%3E%3Cg fill="%239C92AC" fill-opacity="0.1" fill-rule="evenodd"%3E%3Cpath d="M5 0h1L0 6V5zM6 5v1H5z"/%3E%3C/g%3E%3C/svg%3E');
+        }
+        
+        /* --- Spiral Binding Styles --- */
+        .spiral-binding {
+            position: absolute;
+            top: 0;
+            left: -12px;
+            height: 100%;
+            width: 25px;
+            z-index: 10;
+        }
+        
+        /* --- Modal & Custom Alert Styles --- */
+        .modal-backdrop {
+            transition: opacity 0.3s ease;
+        }
+        .custom-alert-box {
+            animation: pop-in 0.3s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+        }
+        @keyframes pop-in {
+            0% { transform: scale(0.5); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        /* --- Cute Effects --- */
+        .interactive-button {
+            transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s ease;
+        }
+        .interactive-button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+        }
+        .confetti-particle {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            animation: burst-out 1s ease-out forwards;
+            pointer-events: none;
+            z-index: 9999;
+        }
+        @keyframes burst-out {
+            0% {
+                transform: translate(0, 0) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translate(var(--x), var(--y)) rotate(720deg);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body class="overflow-hidden">
+
+    <!-- Decorative Doodles -->
+    <img src="star.png" class="doodle star1" alt="star">
+    <img src="heart.png" class="doodle heart1" alt="heart">
+    <img src="teleport.png" class="doodle swirl1" alt="swirl">
+    <img src="sunflower.png" class="doodle flower1" alt="flower">
+    <img src="sparkle.png" class="doodle sparkle1" alt="sparkle">
+
+    <!-- Main Content -->
+    <div class="min-h-screen flex items-center justify-center p-4">
+        <div class="notebook-container relative w-full max-w-sm h-96">
+            
+            <!-- Spiral Binding -->
+            <div class="spiral-binding">
+                <svg width="25" height="100%">
+                    <defs>
+                        <path id="ring-path" d="M15 5 C 5 5, 5 20, 15 20" stroke="#6b7280" stroke-width="4" fill="none" stroke-linecap="round" />
+                    </defs>
+                    <use href="#ring-path" y="15" /> <use href="#ring-path" y="45" />
+                    <use href="#ring-path" y="75" /> <use href="#ring-path" y="105" />
+                    <use href="#ring-path" y="135" /> <use href="#ring-path" y="165" />
+                    <use href="#ring-path" y="195" /> <use href="#ring-path" y="225" />
+                    <use href="#ring-path" y="255" /> <use href="#ring-path" y="285" />
+                    <use href="#ring-path" y="315" /> <use href="#ring-path" y="345" />
+                </svg>
+            </div>
+
+            <!-- Back Cover -->
+            <div class="page rounded-r-lg cover-texture" style="z-index: 0; background-color: #F8DDAF; border: 1px solid #e6cba0;"></div>
+
+            <!-- Halaman 4 (Paling Belakang) -->
+            <div id="page4" class="page rounded-r-lg" style="z-index: 1; top: 3px; left: 3px;">
+                 <p class="font-handwriting text-2xl text-gray-600 text-center">Gimana, kamu suka nggak?</p>
+                 <img src="kitty.png" class="h-24 my-4" alt="Cute Cat">
+                 <button id="showModalButton" class="interactive-button mt-8 bg-green-400 text-white font-bold py-2 px-6 rounded-lg shadow-md hover:bg-green-500">
+                     Kirim Pesan Balasan
+                 </button>
+            </div>
+
+            <!-- Halaman 3 -->
+            <div id="page3" class="page rounded-r-lg" style="z-index: 2; top: 2px; left: 2px;">
+                <p class="font-handwriting text-2xl text-gray-600 text-center">Semoga kita selalu bersama,</p>
+                <p class="font-handwriting text-3xl text-pink-500 text-center mt-4">selamanya...</p>
+                <img src="cupid.png" class="h-20 my-4" alt="Heart Arrow">
+                <button onclick="turnPage(event)" class="interactive-button mt-8 bg-purple-400 text-white font-bold py-2 px-6 rounded-lg shadow-md hover:bg-purple-500">
+                    Lanjut
+                </button>
+            </div>
+
+            <!-- Halaman 2 -->
+            <div id="page2" class="page rounded-r-lg" style="z-index: 3; top: 1px; left: 1px;">
+                <p class="font-handwriting text-2xl text-gray-600 text-center">Aku cuma mau bilang...</p>
+                <p class="font-handwriting text-3xl text-pink-500 text-center mt-4">Happy Anniversary!</p>
+                <p class="font-handwriting text-2xl text-gray-600 text-center mt-2">I Love You ❤️</p>
+                <button onclick="turnPage(event)" class="interactive-button mt-12 bg-purple-400 text-white font-bold py-2 px-6 rounded-lg shadow-md hover:bg-purple-500">
+                    Lanjut
+                </button>
+            </div>
+            
+            <!-- Halaman 1 -->
+            <div id="page1" class="page rounded-r-lg" style="z-index: 4;">
+                <img src="chick.png" class="h-24 mb-4" alt="Cute Chick">
+                <p class="font-handwriting text-2xl text-gray-600">Hallo Sayangku...</p>
+                <button onclick="turnPage(event)" class="interactive-button mt-16 bg-purple-400 text-white font-bold py-2 px-6 rounded-lg shadow-md hover:bg-purple-500">
+                    Lanjut
+                </button>
+            </div>
+
+            <!-- Cover (Paling Depan) -->
+            <div id="cover" class="page rounded-r-lg cover-texture" style="z-index: 5; background-color: #FFDAB9; border: 1px solid #f0c19b;">
+                <img src="smiling.png" class="h-32 mb-4" alt="Cute Bear and Bunny">
+                <h2 class="font-handwriting text-2xl text-gray-700">Special For You</h2>
+                <button onclick="turnPage(event)" class="interactive-button mt-8 bg-pink-400 text-white font-bold py-2 px-6 rounded-lg shadow-md hover:bg-pink-500">
+                    Klik Disini
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Message Modal -->
+    <div id="messageModal" class="hidden modal-backdrop fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 z-50">
+        <div class="bg-white rounded-2xl shadow-xl p-6 w-full max-w-sm text-center">
+            <h3 class="font-handwriting text-2xl text-gray-700 mb-4">Tulis pesan balasanmu!</h3>
+            <textarea id="waMessage" class="w-full h-24 p-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-pink-400 focus:outline-none" placeholder="Tulis di sini..."></textarea>
+            <div class="mt-4 flex gap-2">
+                <button id="sendMessageButton" class="w-full bg-pink-400 text-white font-bold py-2 px-4 rounded-lg hover:bg-pink-500 transition-colors">
+                    Kirim
+                </button>
+                <button id="closeModalButton" class="w-full bg-gray-300 text-gray-700 font-bold py-2 px-4 rounded-lg hover:bg-gray-400 transition-colors">
+                    Batal
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Custom Alert Modal -->
+    <div id="customAlert" class="hidden modal-backdrop fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 z-50">
+        <div class="custom-alert-box bg-white rounded-2xl shadow-xl p-6 w-full max-w-xs text-center">
+            <p class="font-handwriting text-xl text-gray-700 mb-4">Jangan dikosongin ya :)</p>
+            <button id="alertOkButton" class="bg-pink-400 text-white font-bold py-2 px-8 rounded-lg hover:bg-pink-500 transition-colors">
+                OK
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // --- IMPORTANT ---
+        // Ganti nomor di bawah ini dengan nomor WhatsApp tujuan Anda (gunakan format 62)
+        const yourWhatsAppNumber = '6289675788587'; 
+        // -----------------
+
+        const pages = [
+            document.getElementById('cover'),
+            document.getElementById('page1'),
+            document.getElementById('page2'),
+            document.getElementById('page3'),
+        ];
+        
+        let currentPageIndex = 0;
+        let audioInitialized = false;
+        let pageTurnSound;
+
+        // --- Cute Effects Function ---
+        function createConfetti(e) {
+            const x = e.clientX;
+            const y = e.clientY;
+            const confettiCount = 15;
+            const colors = ['#f472b6', '#ec4899', '#fb7185', '#a78bfa', '#818cf8', '#60a5fa'];
+
+            for (let i = 0; i < confettiCount; i++) {
+                const confetti = document.createElement('div');
+                confetti.classList.add('confetti-particle');
+                confetti.style.left = `${x}px`;
+                confetti.style.top = `${y}px`;
+                confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                
+                const randomX = (Math.random() - 0.5) * 2 * 150; // Horizontal spread
+                const randomY = (Math.random() - 0.5) * 2 * 150; // Vertical spread
+                confetti.style.setProperty('--x', `${randomX}px`);
+                confetti.style.setProperty('--y', `${randomY}px`);
+                
+                document.body.appendChild(confetti);
+
+                setTimeout(() => {
+                    confetti.remove();
+                }, 1000);
+            }
+        }
+
+        function turnPage(event) {
+            if (!audioInitialized) {
+                Tone.start();
+                pageTurnSound = new Tone.NoiseSynth({
+                    noise: { type: 'white' },
+                    envelope: { attack: 0.005, decay: 0.1, sustain: 0.05, release: 0.1 }
+                }).toDestination();
+                audioInitialized = true;
+            }
+
+            if (currentPageIndex < pages.length) {
+                if (pageTurnSound) {
+                    pageTurnSound.triggerAttackRelease("0.2");
+                }
+                createConfetti(event);
+                const currentPage = pages[currentPageIndex];
+                currentPage.classList.add('flipped');
+                currentPageIndex++;
+            }
+        }
+
+        // --- Modal & Alert Logic ---
+        const showModalButton = document.getElementById('showModalButton');
+        const messageModal = document.getElementById('messageModal');
+        const closeModalButton = document.getElementById('closeModalButton');
+        const sendMessageButton = document.getElementById('sendMessageButton');
+        const waMessage = document.getElementById('waMessage');
+        const customAlert = document.getElementById('customAlert');
+        const alertOkButton = document.getElementById('alertOkButton');
+
+        showModalButton.addEventListener('click', (event) => {
+            createConfetti(event);
+            messageModal.classList.remove('hidden');
+        });
+
+        closeModalButton.addEventListener('click', () => {
+            messageModal.classList.add('hidden');
+        });
+
+        sendMessageButton.addEventListener('click', () => {
+            const message = waMessage.value.trim();
+            if (message) {
+                const whatsappURL = `https://wa.me/${yourWhatsAppNumber}?text=${encodeURIComponent(message)}`;
+                window.open(whatsappURL, '_blank');
+                messageModal.classList.add('hidden');
+            } else {
+                customAlert.classList.remove('hidden');
+            }
+        });
+
+        alertOkButton.addEventListener('click', () => {
+            customAlert.classList.add('hidden');
+        });
+    </script>
+
+</body>
+</html>
